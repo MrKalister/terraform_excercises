@@ -1,3 +1,4 @@
+# Security group for the web instance
 resource "aws_security_group" "dove-sg" {
   name        = "dove-sg"
   description = "Allow TLS inbound traffic and all outbound traffic"
@@ -7,7 +8,7 @@ resource "aws_security_group" "dove-sg" {
   }
 }
 
-# input rules
+# Ingress rules - allow incoming traffic
 resource "aws_vpc_security_group_ingress_rule" "ssh-from-myip" {
   security_group_id = aws_security_group.dove-sg.id
   cidr_ipv4         = var.myip
@@ -32,7 +33,7 @@ resource "aws_vpc_security_group_ingress_rule" "allow-http-ipv6" {
   to_port           = 80
 }
 
-# output rules
+# Egress rules - allow outgoing traffic
 resource "aws_vpc_security_group_egress_rule" "allow-outbound-ipv4" {
   security_group_id = aws_security_group.dove-sg.id
   cidr_ipv4         = "0.0.0.0/0"

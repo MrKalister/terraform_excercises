@@ -1,6 +1,7 @@
+# Query latest Ubuntu 22.04 AMI from Canonical
 data "aws_ami" "amiID" {
   most_recent = true
-  owners      = ["099720109477"] # Canonical
+  owners      = ["099720109477"] # Canonical (Ubuntu publisher)
 
   filter {
     name   = "name"

@@ -1,13 +1,16 @@
+# AWS region for resources
 variable "region" {
   default = "us-east-1"
   type    = string
 }
 
+# Availability zone for the instance
 variable "zona_a" {
   type    = string
   default = "us-east-1a"
 }
 
+# AMI IDs per region (Ubuntu images)
 variable "amiID" {
   type = map(string)
   default = {
@@ -16,16 +19,19 @@ variable "amiID" {
   }
 }
 
+# EC2 instance size
 variable "instance_type" {
   type    = string
   default = "t3.micro"
 }
 
+# SSH key pair name
 variable "key_name" {
   type    = string
   default = "dove-key"
 }
 
+# Public SSH keys (update with your actual key)
 variable "public_keys" {
   type = map(string)
   default = {
@@ -33,11 +39,13 @@ variable "public_keys" {
   }
 }
 
+# Default user for SSH connection
 variable "webuser" {
   type    = string
   default = "ubuntu"
 }
 
+# Your IP for SSH access (update with your actual IP/32)
 variable "myip" {
   type    = string
   default = "your_ip/32"

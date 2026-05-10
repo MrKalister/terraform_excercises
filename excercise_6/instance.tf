@@ -1,3 +1,4 @@
+# Create EC2 instance with provisioners
 resource "aws_instance" "web" {
   ami                    = var.amiID[var.region]
   instance_type          = var.instance_type
@@ -10,11 +11,13 @@ resource "aws_instance" "web" {
     Project = "Dove"
   }
 
+  # Copy setup script to instance
   provisioner "file" {
     source      = "web.sh"
     destination = "/tmp/web.sh"
   }
 
+  # SSH connection settings for provisioners
   connection {
     type        = "ssh"
     user        = var.webuser
@@ -22,6 +25,7 @@ resource "aws_instance" "web" {
     host        = self.public_ip
   }
 
+  # Run setup script on instance
   provisioner "remote-exec" {
     inline = [
       "chmod +x /tmp/web.sh",
@@ -29,6 +33,7 @@ resource "aws_instance" "web" {
     ]
   }
 
+  # Save IPs to local files
   provisioner "local-exec" {
     command = "echo ${self.private_ip} >> private_ips.txt"
   }
@@ -38,6 +43,7 @@ resource "aws_instance" "web" {
   }
 }
 
+# Ensure instance stays running
 resource "aws_ec2_instance_state" "web-state-test" {
   instance_id = aws_instance.web.id
   state       = "running"
