@@ -19,3 +19,7 @@ terraform plan           # preview changes
 terraform apply          # apply (confirm with yes)
 terraform destroy        # destroy resources
 ```
+
+Useful links:
+* [Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
+* [AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
